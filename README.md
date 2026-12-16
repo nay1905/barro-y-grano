@@ -2,6 +2,8 @@
 
 Web de presentación de una cafetería **ficticia** que diseñé como proyecto de aprendizaje y para mi portfolio. Está hecha con **HTML, CSS y JavaScript**, sin frameworks, librerías ni proceso de compilación, y el diseño de partida está en Figma (versiones de escritorio y móvil).
 
+**Ver la web:** <https://nay1905.github.io/barro-y-grano/> (publicada con GitHub Pages).
+
 > **Proyecto ficticio.** Barro y Grano no es un negocio real. La dirección, el horario, los precios, la carta y el mapa son datos de demostración, y las fotografías ilustran ambientes que no corresponden a ningún local de la marca.
 
 ## Qué incluye
@@ -69,6 +71,7 @@ Barro y Grano/
 │   ├── ASSET-CREDITS.md
 │   ├── DESIGN-SYSTEM.md
 │   └── TESTING-GUIDE.md
+├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
@@ -87,7 +90,7 @@ La procedencia, autoría y licencias de los recursos gráficos, fotografías, ic
 
 ## Estado
 
-El desarrollo de las cuatro páginas está terminado, pero la web **todavía no está publicada**. Las comprobaciones que faltan están en la guía de pruebas, y las limitaciones conocidas, en los créditos.
+El desarrollo de las cuatro páginas está terminado y la web está **publicada** en <https://nay1905.github.io/barro-y-grano/>. Las comprobaciones que no se han realizado están en la guía de pruebas, y las limitaciones conocidas, en los créditos.
 
 ## Licencia
 
