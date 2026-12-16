@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------
+# .gitignore de Barro y Grano
+# Solo establece qué archivos no se incluirían en Git; no borra nada.
+# ---------------------------------------------------------------
+
+# Copias de seguridad y versiones anteriores (solo locales)
+/_originales/
+
+# Archivos temporales del sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Configuración local del editor
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*~
+
+# Variables de entorno y posibles secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+credentials*.json
+
+# Dependencias y registros (por si se añaden en el futuro)
+node_modules/
+*.log
