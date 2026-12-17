@@ -11,6 +11,7 @@ Para no dar por hecho más de lo comprobado, cada resultado indica sobre qué ve
 ## 1. Entorno
 
 - **Servidor:** web servida en local (`http://127.0.0.1:5500/`). Las pruebas son en local y, salvo la carga con red limitada (Slow 4G) de la revisión manual (3.6), sin limitación de red.
+- **Web publicada:** el 16/12/2026 se hizo una pasada de comprobaciones sobre <https://nay1905.github.io/barro-y-grano/> (GitHub Pages), descrita en 3.8, con un navegador automatizado cuya versión no se registró.
 - **Navegadores:** Chrome 159, Firefox 162 y WebKit 27.2 (el motor de Safari, no Safari real), controlados con automatización de navegador, más una revisión manual en Chrome.
 - **Teclado:** en Chrome y Firefox las pulsaciones de Tab las envía la herramienta de automatización, no un teclado físico. En WebKit la herramienta no mueve el foco con Tab, así que allí se usó foco programático (`.focus()`).
 - **Sistema:** Windows.
@@ -28,10 +29,12 @@ Para no dar por hecho más de lo comprobado, cada resultado indica sobre qué ve
 | Accesibilidad básica | Parcial | Parcial: ver 3.5 |
 | Carga de fuentes e imágenes | Realizada | Parcial: ver 3.3 |
 | Estabilidad visual | Parcial | Solo revisión manual: ver 3.6 |
-| Navegación sin JavaScript | **No realizada** | — |
+| Navegación sin JavaScript | Parcial | Web publicada, en un iframe sin permiso de scripts: ver 3.8 |
 | Safari real, dispositivos físicos, lectores de pantalla | **No realizada** | — |
-| Lighthouse, axe y validador de HTML y CSS | **No realizada** | — |
-| Web publicada: HTTPS, cabeceras y rendimiento real | **No realizada** (todavía no está publicada) | — |
+| Validador W3C de HTML y CSS | Realizada | Web publicada: HTML 0 mensajes y CSS con 1 error del validador (ver 3.8). El HTML no se revalidó tras añadir canonical y Open Graph |
+| Lighthouse y axe | **No realizada** | — |
+| Web publicada: HTTPS, cabeceras y carga | Parcial | Una sola pasada (ver 3.8) |
+| Rendimiento con herramientas dedicadas o datos de usuarios reales | **No realizada** | — |
 
 ## 3. Qué se ha comprobado
 
@@ -82,23 +85,34 @@ Para no dar por hecho más de lo comprobado, cada resultado indica sobre qué ve
 - **Versión definitiva:** sin formularios ni campos de entrada, sin `iframe`, sin scripts en línea ni de terceros y sin enlaces `mailto:` o `tel:`. `main.js` no usa `innerHTML`, `eval`, peticiones de red, cookies ni almacenamiento.
 - **Histórico:** revisión manual de claves y datos personales en el código, hecha antes de las últimas modificaciones y sin herramienta de detección de secretos.
 
+### 3.8 Web publicada (16/12/2026)
+Una sola pasada sobre <https://nay1905.github.io/barro-y-grano/>, con un navegador automatizado. Es parcial: no sustituye a una auditoría ni a datos de usuarios reales.
+
+- **Páginas y recursos (realizada):** las cuatro páginas responden 200 y los 18 archivos que referencian (páginas, CSS, JS, tres WOFF2, tres imágenes de marca, cinco fotografías y el SVG del mapa) también. No hay peticiones a terceros. Sin errores de consola de la web; los únicos 404 fueron dos peticiones de prueba a URL inexistentes.
+- **HTTPS y cabeceras (realizada):** `http://` redirige a `https://`. Se observan HSTS (`max-age=31556952`), compresión gzip y `cache-control: max-age=600`. No se observan CSP ni `X-Frame-Options`; GitHub Pages no permite configurar cabeceras propias.
+- **Sin JavaScript (parcial):** las cuatro páginas, a 390 y 1280 px, cargadas en un iframe sin permiso de scripts. Muestran el contenido y los cuatro enlaces del menú, y el `<details>` se abre al activar el `summary`. La activación se hizo por programa, no con teclado ni en un navegador real con JavaScript desactivado.
+- **Validación (realizada, con matices):** el validador de HTML del W3C (Nu) no dio mensajes en las cuatro páginas. El validador de CSS del W3C marcó **1 error**: no reconoce `image-set()` como valor de `background-image` (el que carga la imagen principal en móvil, línea 340), y 9 avisos informativos (variables CSS y dos prefijos de proveedor). La validación de HTML se hizo antes de añadir canonical y Open Graph, y esa versión final no se ha vuelto a validar.
+- **Responsive (parcial):** a 390 y 1280 px, en las cuatro páginas, sin desbordamiento horizontal ni imágenes rotas; el botón del menú aparece a 390 px y desaparece a 1280 px. Se midió con iframes de ese ancho, no con ventanas reales.
+- **Rendimiento orientativo (puntual):** en una carga sin caché de Inicio, el primer byte llegó a los 178 ms, `DOMContentLoaded` a los 215 ms y la carga completa a los 383 ms, desde el equipo y la red de la autora. Es una medición única. El peso transferido, FCP y LCP no se midieron de forma fiable. El CLS fue 0 en una carga de Ubicación con caché, lectura no concluyente.
+- **Metadatos y README (realizada):** cada página tiene un `canonical` y `og:url` iguales a su URL definitiva y `og:title` igual a su `<title>`, con seis etiquetas Open Graph y sin `og:image`. El README de GitHub enlaza la web y la da por publicada. No se probaron las vistas previas en servicios externos.
+
 ## 4. Limitaciones y pruebas pendientes
 
 **Limitaciones de lo hecho**
-- Solo un sistema (Windows) y un servidor local; los resultados de WebKit no equivalen a Safari real.
+- Solo un sistema (Windows), un servidor local y una pasada puntual en producción; los resultados de WebKit no equivalen a Safari real.
 - Firefox y WebKit se probaron solo en Inicio.
 - Las mediciones de contraste y de estabilidad visual son propias y no sustituyen a herramientas dedicadas.
 - Las pruebas de texto ampliado, espaciado de texto y colores forzados no se han repetido tras los últimos cambios del proyecto.
 
 **No realizadas**
-- Navegación sin JavaScript (móvil y escritorio) y con `main.js` bloqueado, sobre la versión final.
+- Navegación sin JavaScript en un navegador real con JavaScript desactivado o con `main.js` bloqueado (solo se hizo en un iframe sin scripts, ver 3.8).
 - Safari real (macOS e iOS), Chrome en Android y otros dispositivos físicos.
 - Lectores de pantalla (NVDA, VoiceOver, TalkBack), sobre todo con el menú `details`/`summary`.
 - Un navegador sin soporte de `::details-content`.
 - Zoom al 200 % y al 400 % con la versión final.
 - Comprobación manual del cambio de breakpoint con el foco en un enlace.
-- Lighthouse, axe y validador de HTML y CSS del W3C.
-- Rendimiento y estabilidad visual en la web publicada, HTTPS y cabeceras de seguridad.
+- Lighthouse y axe, y la revalidación del HTML tras añadir canonical y Open Graph.
+- Rendimiento y estabilidad visual en la web publicada con herramientas dedicadas o datos de usuarios reales (solo hay una medición puntual, ver 3.8), y cabeceras de seguridad adicionales.
 - Apertura con doble clic (`file://`).
 
 ## 5. Cómo repetir las pruebas manualmente
